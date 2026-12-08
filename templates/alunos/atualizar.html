@@ -1,14 +1,6 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/pesquisar.css'%}" >
-</head>
-    <title>Atualizar Aluno</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block titulo %}Deletar Aluno{% endblock %}
+{% block conteudo %}
     <nav>
         <a href="{% url 'cadastrar_alunos' %}">Cadastrar</a> |
         <a href="{% url 'listar_alunos' %}">Listar Alunos</a> |
@@ -47,5 +39,4 @@
         <button type="submit">Salvar alterações</button>
         <a href="{% url 'pesquisar_alunos' %}">Cancelar</a>
     </form>
-</body>
-</html>
+{% endblock %}

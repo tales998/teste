@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Listar Professores{% endblock %}
+{% block conteudo %}
+<h1>Lista de Professores</h1>
+<ul>
+{% for professor in professores %}
+<li>{{ professor.nome }} - {{ professor.matricula }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

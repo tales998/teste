@@ -1,0 +1,38 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema Acadêmico{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css'%}">
+</head>
+<body>
+    <header>
+        <h1>Sistema Acadêmico</h1>
+        <p>Gerenciamento de Alunos e Professores</p>
+    </header>
+    <nav>
+        <a href="/">Início</a>
+        <a href="alunos/cadastrar/">Cadastrar Aluno</a>
+        <a href="alunos/pesquisar/">Pesquisar Alunos</a>
+        <a href="professor/cadastrar/">Professores</a>
+        <a href="professor/pesquisar/"> Pesquisar Professores</a>
+        <a href="livros/cadastrar/">Livros</a>
+        <a href="livros/pesquisar/">Pesquisar Livros</a>
+        <a href="/matriculas/cadastrar/">Matrículas</a>
+        <a href="/matriculas/listar/">listas de matricula</a>
+        <a href="/matriculas/pesquisar/">Pesquisar matriculas</a>
+    </nav>
+    <main>
+        {% block conteudo %}
+        <h2>Bem-vindo ao Sistema Acadêmico</h2>
+        <p>Selecione uma opção no menu de navegação.</p>
+        {% endblock %}
+    </main>
+    <footer>
+        <p>IF Baiano - Sistema Acadêmico</p>
+    </footer>
+</body>
+</html>

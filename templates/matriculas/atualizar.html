@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block titulo %}Atualizar Matrícula{% endblock %}
+{% block conteudo %}
+    <nav>
+        <a href="/matriculas/cadastrar/">Cadastrar</a> |
+        <a href="/matriculas/listar/">Listar Matrículas</a> |
+        <a href="/matriculas/pesquisar/">Pesquisar Matrícula</a>
+    </nav>
+
+    <h1>Atualizar Matrícula</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Número:</label><br>
+        <input type="text" name="numero" value="{{ matricula.numero }}" maxlength="20" required><br><br>
+
+        <label>Curso:</label><br>
+        <input type="text" name="curso" value="{{ matricula.curso }}" maxlength="100" required><br><br>
+
+        <label>Data da Matrícula:</label><br>
+        <input type="date" value="{{ matricula.data_matricula|date:'Y-m-d' }}" readonly><br><br>
+
+        <label>Situação:</label><br>
+        <select name="situacao">
+            <option value="Ativa">Ativa</option>
+            <option value="Trancada">Trancada</option>
+            <option value="Cancelada">Cancelada</option>
+        </select>
+        <br></br>
+
+        <button type="submit">Salvar alterações</button>
+        <a href="/matriculas/pesquisar/">Cancelar</a>
+    </form>
+{% endblock %}

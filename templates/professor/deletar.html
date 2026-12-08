@@ -1,14 +1,6 @@
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/pesquisar.css'%}" >
-    <title>Excluir Professor</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block titulo %}Deletar Professor{% endblock %}
+{% block conteudo %}
     <h1>Excluir Professor</h1>
 
     <p>Tem certeza que deseja excluir o professor <strong>{{ professor.nome }}</strong>?</p>
@@ -18,5 +10,4 @@
         <button type="submit">Sim, excluir</button>
         <a href="{% url 'pesquisar_professores' %}">Cancelar</a>
     </form>
-</body>
-</html>
+{% endblock %}

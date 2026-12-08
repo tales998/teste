@@ -1,14 +1,7 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/cadastrar_geral.css'%}" >
-    <title>Cadastrar livros</title>
-</head>
-<body>
-    <h1>Cadastros de livros</h1>
+{% extends 'base.html' %}
+{% block titulo %}Cadastro de Alunos{% endblock %}
+{% block conteudo %}
+<h2>Cadastrar Livros</h2>
 
     <form method="POST">
          {% csrf_token %}
@@ -20,5 +13,4 @@
         <input type="text" name = "isbn" placeholder="ISBN do livro"> <br>
         <input type="submit" value="cadastrar livro">
     </form>
-</body>
-</html>
+{% endblock %}

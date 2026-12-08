@@ -1,22 +1,8 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/pesquisar.css'%}" >
-    <title>Pesquisar Professores</title>
-</head>
-<body>
-    <nav>
-        <a href="{% url 'cadastrar_professores' %}">Cadastrar</a> |
-        <a href="{% url 'listar_professores' %}">Listar Professores</a> |
-       
-    </nav>
-
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar Alunos{% endblock %}
+{% block conteudo %}
     <h1>Pesquisar Professores</h1>
-
-    <form method="GET" action="{% url 'pesquisar_professores' %}">
+     <form method="GET" action="{% url 'pesquisar_professores' %}">
         <input type="text" name="q" value="{{ termo }}" placeholder="Digite o nome do professor...">
         <button type="submit">Pesquisar</button>
     </form>
@@ -56,5 +42,5 @@
             {% endfor %}
         </tbody>
     </table>
-</body>
-</html>
+   
+{% endblock %}

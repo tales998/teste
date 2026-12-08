@@ -1,15 +1,7 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/cadastrar_geral.css'%}" >
-    <title>Dcadastro</title>
-    
-</head>
-<body>
-    <h1>Formulario de cadastro de professor</h1>
+{% extends 'base.html' %}
+{% block titulo %}Cadastro de Alunos{% endblock %}
+{% block conteudo %}
+<h2>Cadastrar Professores</h2>
     <form method="POST">
         {% csrf_token %}
         <input type="text" name="nome" placeholder="Nome do professor" required> <br>
@@ -20,5 +12,4 @@
         <input type="text" name="cpf" placeholder="CPF do professor"> <br>
         <input type="submit" value="Cadastrar">
     </form>
-</body>
-</html>
+{% endblock %}

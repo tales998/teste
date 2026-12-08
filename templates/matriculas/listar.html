@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar matricula{% endblock %}
+{% block conteudo %}
+<h2>Listar Matricula</h2>
+<ul>
+{% for matricula in matriculas %}
+<li>{{ matricula.numero }} - {{ matricula.curso }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

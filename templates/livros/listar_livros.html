@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Listar Livros{% endblock %}
+{% block conteudo %}
+<h1>Lista de Livros</h1>
+<ul>
+{% for livro in livros %}
+<li>{{ livro.nome }} - {{ livro.isbn }} - {{livro.autor}} - {{livro.editora}}</li>
+{% endfor %}
+</ul>
+{% endblock %}
