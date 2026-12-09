@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar Disciplinas{% endblock %}
+{% block conteudo %}
+<h2>Pesquisar Disciplinas</h2>
+<form method="GET">
+    <input type="text" name="q" placeholder="Digite o nome do disciplina">
+    <button type="submit">Pesquisar</button>
+</form>
+<h3>Resultado da pesquisa</h3>
+<table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Código da disciplina</th>
+                <th>Carga Horária</th>
+                <th>Acões</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for disciplina in disciplinas %}
+                <tr>
+                    <td>{{ disciplina.nome }}</td>
+                    <td>{{ disciplina.codigo_disciplina }}</td>
+                    <td>{{ disciplina.carga_horaria }}</td>
+                    <td>
+                        <a href="{% url 'atualizar_disciplina' disciplina.id %}">Editar</a> |
+                        <a href="{% url 'deletar_disciplina' disciplina.id %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">Nenhum disciplina encontrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

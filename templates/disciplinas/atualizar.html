@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titulo %}Deletar Disciplina{% endblock %}
+{% block conteudo %}
+    <nav>
+        <a href="{% url 'cadastrar_disciplinas' %}">Cadastrar</a> |
+        <a href="{% url 'listar_disciplinas' %}">Listar disciplinas</a> |
+        <a href="{% url 'pesquisar_disciplinas' %}">Pesquisar Disciplina</a>
+    </nav>
+
+    <h1>Atualizar Disciplina</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ disciplina.nome }}" required><br><br>
+
+        <label>Codigo da Disciplina:</label><br>
+        <input type="text" name="cod_disciplina" value="{{ disciplina.codigo_disciplina }}"><br><br>
+
+        <label>Carga Horária:</label><br>
+        <input type="number" min = "1" name="ch" value="{{ disciplina.carga_horaria }}"><br><br>
+
+        <button type="submit">Salvar alterações</button>
+        <a href="{% url 'pesquisar_disciplinas' %}">Cancelar</a>
+    </form>
+{% endblock %}
