@@ -24,7 +24,6 @@
                 <th>Email</th>
                 <th>Telefone</th>
                 <th>Endereço</th>
-                <th>Matrícula</th>
                 <th>CPF</th>
                 <th>Ações</th>
             </tr>
@@ -36,7 +35,6 @@
                     <td>{{ professor.email }}</td>
                     <td>{{ professor.telefone }}</td>
                     <td>{{ professor.endereco }}</td>
-                    <td>{{ professor.matricula }}</td>
                     <td>{{ professor.cpf }}</td>
                     <td>
                         <a href="{% url 'atualizar_professores' professor.id %}">Editar</a> |

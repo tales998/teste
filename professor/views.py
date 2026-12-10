@@ -9,7 +9,6 @@ def cadastrar(request):
             email=request.POST.get("email"),
             telefone=request.POST.get("telefone"),
             endereco=request.POST.get("endereco"),
-            matricula=request.POST.get("matricula", ""),
             cpf=request.POST.get("cpf", ""),
         )
         return redirect("listar_professores")
