@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-qsx3&8$xr772*_pq(dk2-b_ti9=2%l!^%3v1l951rr-#8hsfpy
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['tales998.pythonanywhere.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'tales998.pythonanywhere.com']
 
 
 # Application definition
@@ -128,8 +128,8 @@ STATICFILES_DIRS = [
 
 import os
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
-CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', 'tales998.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'https://tales998.pythonanywhere.com']
 
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
