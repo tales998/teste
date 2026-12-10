@@ -1,5 +1,13 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar matricula{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/matriculas/cadastrar/">Cadastrar Matricula</a>
+        <a href="/matriculas/listar/"> Listar Matriculas</a>
+        <a href="/matriculas/pesquisar/"> Pesquisar Matriculas</a>
+{% endblock %}
+
 {% block conteudo %}
 <h2>Listar Matricula</h2>
 <ul>

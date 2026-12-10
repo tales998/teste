@@ -1,11 +1,16 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar Alunos{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/livros/cadastrar/">Cadastrar Livro</a>
+        <a href="/livros/listar/"> Listar Livros</a>
+        <a href="/livros/pesquisar/"> Pesquisar Livros</a>
+{% endblock %}
+
+
 {% block conteudo %}
-    <nav>
-        <a href="{% url 'cadastrar_livros' %}">Cadastrar</a> |
-        <a href="{% url 'listar_livros' %}">Listar Livros</a> |
-        <a href="{% url 'pesquisar_livros' %}">Pesquisar Livro</a>
-    </nav>
+
 
     <h1>Atualizar Livro</h1>
 

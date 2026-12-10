@@ -1,5 +1,15 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar Alunos{% endblock %}
+
+
+
+ {% block menu %}
+        <a href="/">Início</a>
+        <a href="/alunos/cadastrar/">Cadastrar Aluno</a>
+        <a href="/alunos/listar/"> Listar alunos</a>
+        <a href="/alunos/pesquisar/"> Pesquisar Alunos</a>
+    {% endblock %}
+
 {% block conteudo %}
 <h2>Pesquisar Alunos</h2>
 <form method="GET">

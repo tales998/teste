@@ -6,26 +6,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}Sistema Acadêmico{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/base.css'%}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=3">
 </head>
 <body>
     <header>
         <h1>Sistema Acadêmico</h1>
-        <p>Gerenciamento de Alunos e Professores</p>
+        <p>Gerenciamento acadêmico</p>
     </header>
     <nav>
+        {% block menu %}
         <a href="/">Início</a>
         <a href="/alunos/cadastrar/">Cadastrar Aluno</a>
-        <a href="/alunos/pesquisar/">Pesquisar Alunos</a>
-        <a href="/professor/cadastrar/">Professores</a>
-        <a href="/professor/pesquisar/"> Pesquisar Professores</a>
-        <a href="/livros/cadastrar/">Livros</a>
-        <a href="/livros/pesquisar/">Pesquisar Livros</a>
-        <a href="/matriculas/cadastrar/">Matrículas</a>
-        <a href="/matriculas/listar/">listas de matricula</a>
-        <a href="/matriculas/pesquisar/">Pesquisar matriculas</a>
-        <a href="/disciplinas/cadastrar/">Cadastrar Disciplinas</a>
-        <a href="/disciplinas/pesquisar/">Pesquisar disciplinas</a>
+        <a href="/professor/cadastrar/"> Cadastrar Professor</a>
+        <a href="/matriculas/cadastrar/"> Cadastrar Matricula</a>
+        <a href="/livros/cadastrar/"> Cadastrar Livro</a>
+        <a href="/disciplinas/cadastrar/"> Cadastrar Disciplina</a>
+        {% endblock %}
     </nav>
     <main>
         {% block conteudo %}

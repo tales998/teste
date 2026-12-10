@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.utils import timezone
 from alunos.models import Aluno
 from .models import Matricula
 
@@ -42,9 +43,10 @@ def atualizar(request, id):
     if request.method == "POST":
         matricula.numero = request.POST.get("numero")
         matricula.curso = request.POST.get("curso")
+        matricula.data_matricula = request.POST.get("data_matricula")
         matricula.situacao = request.POST.get("situacao")
         matricula.save()
-        return redirect("pesquisar_matriculas")
+        return redirect("pesquisar_matricula")
 
     return render(request, "matriculas/atualizar.html", {"matricula": matricula})
 

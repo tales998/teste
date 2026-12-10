@@ -1,12 +1,14 @@
 {% extends 'base.html' %}
 {% block titulo %}Atualizar Professor{% endblock %}
-{% block conteudo %}
-    <nav>
-        <a href="{% url 'cadastrar_professores' %}">Cadastrar</a> |
-        <a href="{% url 'listar_professores' %}">Listar Professores</a> |
-        <a href="{% url 'pesquisar_professores' %}">Pesquisar Professor</a>
-    </nav>
 
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/professor/cadastrar/">Cadastrar professor</a>
+        <a href="/professor/listar/"> Listar Professores</a>
+        <a href="/professor/pesquisar/"> Pesquisar Professores</a>
+{% endblock %}
+
+{% block conteudo %}
     <h1>Atualizar Professor</h1>
 
     <form method="POST">

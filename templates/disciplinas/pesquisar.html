@@ -1,5 +1,13 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar Disciplinas{% endblock %}
+
+ {% block menu %}
+        <a href="/">Início</a>
+        <a href="/disciplinas/cadastrar/">Cadastrar Disciplina</a>
+        <a href="/disciplinas/listar/"> Listar Disciplinas</a>
+        <a href="/disciplinas/pesquisar/"> Pesquisar Disciplinas</a>
+    {% endblock %}
+
 {% block conteudo %}
 <h2>Pesquisar Disciplinas</h2>
 <form method="GET">
@@ -13,6 +21,7 @@
                 <th>Nome</th>
                 <th>Código da disciplina</th>
                 <th>Carga Horária</th>
+                <th>Professor</th>
                 <th>Acões</th>
             </tr>
         </thead>
@@ -22,6 +31,7 @@
                     <td>{{ disciplina.nome }}</td>
                     <td>{{ disciplina.codigo_disciplina }}</td>
                     <td>{{ disciplina.carga_horaria }}</td>
+                    <td>{{disciplina.professor}}</td>
                     <td>
                         <a href="{% url 'atualizar_disciplina' disciplina.id %}">Editar</a> |
                         <a href="{% url 'deletar_disciplina' disciplina.id %}">Excluir</a>

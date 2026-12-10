@@ -1,11 +1,15 @@
 {% extends 'base.html' %}
 {% block titulo %}Deletar Aluno{% endblock %}
+
+
+    {% block menu %}
+        <a href="/">Início</a>
+        <a href="/alunos/cadastrar/">Cadastrar Aluno</a>
+        <a href="/alunos/listar/"> Listar alunos</a>
+        <a href="/alunos/pesquisar/"> Pesquisar Alunos</a>
+    {% endblock %}
+
 {% block conteudo %}
-    <nav>
-        <a href="{% url 'cadastrar_alunos' %}">Cadastrar</a> |
-        <a href="{% url 'listar_alunos' %}">Listar Alunos</a> |
-        <a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a>
-    </nav>
 
     <h1>Atualizar Aluno</h1>
 

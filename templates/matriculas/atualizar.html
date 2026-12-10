@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
 {% block titulo %}Atualizar Matrícula{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/matriculas/cadastrar/">Cadastrar Matricula</a>
+        <a href="/matriculas/listar/"> Listar Matriculas</a>
+        <a href="/matriculas/pesquisar/"> Pesquisar Matriculas</a>
+{% endblock %}
+
 {% block conteudo %}
-    <nav>
-        <a href="/matriculas/cadastrar/">Cadastrar</a> |
-        <a href="/matriculas/listar/">Listar Matrículas</a> |
-        <a href="/matriculas/pesquisar/">Pesquisar Matrícula</a>
-    </nav>
 
     <h1>Atualizar Matrícula</h1>
 
@@ -18,8 +21,8 @@
         <label>Curso:</label><br>
         <input type="text" name="curso" value="{{ matricula.curso }}" maxlength="100" required><br><br>
 
-        <label>Data da Matrícula:</label><br>
-        <input type="date" value="{{ matricula.data_matricula|date:'Y-m-d' }}" readonly><br><br>
+        <label>Data da matrícula:</label><br>
+        <input type="date" name="data_matricula" value="{{ matricula.data_matricula|date:'Y-m-d' }}" max = "{% now 'Y-m-d'%}"><br><br>
 
         <label>Situação:</label><br>
         <select name="situacao">

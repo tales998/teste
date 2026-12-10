@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar Alunos{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/livros/cadastrar/">Cadastrar Livro</a>
+        <a href="/livros/listar/"> Listar Livros</a>
+        <a href="/livros/pesquisar/"> Pesquisar Livros</a>
+{% endblock %}
+
 {% block conteudo %}
 <h2>Pesquisar Livros</h2>
 </head>
 <body>
-    <nav>
-        <a href="{% url 'cadastrar_livros' %}">Cadastrar</a> |
-        <a href="{% url 'listar_livros' %}">Listar Livros</a> |
-    </nav>
-
     <form method="GET" action="{% url 'pesquisar_livros' %}">
         <input type="text" name="q" value="{{ termo }}" placeholder="Digite o nome do livro...">
         <button type="submit">Pesquisar</button>

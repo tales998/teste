@@ -1,6 +1,7 @@
 from django.db import models
 from alunos.models import Aluno
 from disciplinas.models import Disciplina
+from django.utils import timezone
 
 class Matricula(models.Model):
     aluno = models.ForeignKey(
@@ -15,7 +16,7 @@ class Matricula(models.Model):
     )
     numero = models.CharField(max_length=20, unique=True)
     curso = models.CharField(max_length=100)
-    data_matricula = models.DateField(auto_now_add=True)
+    data_matricula = models.DateField(default=timezone.now)
     situacao = models.CharField(max_length=20)
 
     def __str__(self):

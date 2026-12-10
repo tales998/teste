@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
 {% block titulo %}Deletar Disciplina{% endblock %}
+
+ {% block menu %}
+        <a href="/">Início</a>
+        <a href="/disciplinas/cadastrar/">Cadastrar Disciplina</a>
+        <a href="/disciplinas/listar/"> Listar Disciplinas</a>
+        <a href="/disciplinas/pesquisar/"> Pesquisar Disciplinas</a>
+{% endblock %}
+
 {% block conteudo %}
-    <nav>
-        <a href="{% url 'cadastrar_disciplinas' %}">Cadastrar</a> |
-        <a href="{% url 'listar_disciplinas' %}">Listar disciplinas</a> |
-        <a href="{% url 'pesquisar_disciplinas' %}">Pesquisar Disciplina</a>
-    </nav>
 
     <h1>Atualizar Disciplina</h1>
 
@@ -20,6 +23,15 @@
 
         <label>Carga Horária:</label><br>
         <input type="number" min = "1" name="ch" value="{{ disciplina.carga_horaria }}"><br><br>
+
+        <label>Professor</label>
+    <select name="professor_id" required>
+    <option value="">Selecione um professor</option>
+        {% for prof in professores %}
+            <option value="{{ prof.id }}">{{ prof.nome }}</option>
+            
+        {% endfor %}
+    </select> <br></br>
 
         <button type="submit">Salvar alterações</button>
         <a href="{% url 'pesquisar_disciplinas' %}">Cancelar</a>

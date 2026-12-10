@@ -1,16 +1,30 @@
 {% extends 'base.html' %}
 {% block titulo %}Cadastro de Alunos{% endblock %}
+
+    {% block menu %}
+        <a href="/">Início</a>
+        <a href="/livros/cadastrar/">Cadastrar Livro</a>
+        <a href="/livros/listar/"> Listar Livros</a>
+        <a href="/livros/pesquisar/"> Pesquisar Livros</a>
+    {% endblock %}
+
 {% block conteudo %}
 <h2>Cadastrar Livros</h2>
 
     <form method="POST">
          {% csrf_token %}
-        <input type="text" name = "nome" placeholder="Nome do livro"><br>
-        <input type="text" name = "autor" placeholder="Autor do livro"> <br>
-        <input type="text" name = "genero" placeholder="Generos do livro"> <br>
-        <input type="number" name = "ano" placeholder="Ano de publicação"> <br>
-        <input type="text" name = "editora" placeholder="Editora do livro"> <br>
-        <input type="text" name = "isbn" placeholder="ISBN do livro"> <br>
+        <label>Nome:</label>
+        <input type="text" name = "nome"><br></br>
+        <label>Autor:</label>
+        <input type="text" name = "autor"> <br></br>
+        <label>Gênero:</label>
+        <input type="text" name = "genero"> <br></br>
+        <label>Ano:</label>
+        <input type="number" name = "ano" min="1"> <br></br>
+        <label>Editora:</label>
+        <input type="text" name = "editora"><br></br>
+        <label>ISBN:</label>
+        <input type="text" name = "isbn"> <br></br>
         <input type="submit" value="cadastrar livro">
     </form>
 {% endblock %}

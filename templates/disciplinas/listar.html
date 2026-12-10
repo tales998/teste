@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar Alunos{% endblock %}
+
+ {% block menu %}
+        <a href="/">Início</a>
+        <a href="/disciplinas/cadastrar/">Cadastrar Disciplina</a>
+        <a href="/disciplinas/listar/"> Listar Disciplinas</a>
+        <a href="/disciplinas/pesquisar/"> Pesquisar Disciplinas</a>
+{% endblock %}
+
+{% block conteudo %}
+<h2>Listar Disciplinas</h2>
+<ul>
+{% for disciplina in disciplinas %}
+<li> Nome: {{ disciplina.nome }} -  Codigo: {{ disciplina.codigo_disciplina }}</li>
+{% endfor %}
+</ul>
+{%endblock %}

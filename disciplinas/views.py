@@ -43,10 +43,13 @@ def atualizar(request, id):
         disciplina.nome = request.POST.get("nome")
         disciplina.codigo_disciplina = request.POST.get("cod_disciplina")
         disciplina.carga_horaria = request.POST.get("ch")
+        disciplina.professor_id = request.POST.get("professor_id")
         disciplina.save()
         return redirect("pesquisar_disciplinas")
 
-    return render(request, "disciplinas/atualizar.html", {"disciplina": disciplina})
+    professores = Professor.objects.all()
+
+    return render(request, "disciplinas/atualizar.html", {"disciplina": disciplina, "professores" : professores})
 
 def deletar(request, id):
     disciplina = get_object_or_404(Disciplina, id=id)

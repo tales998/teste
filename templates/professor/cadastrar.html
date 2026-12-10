@@ -1,15 +1,29 @@
 {% extends 'base.html' %}
 {% block titulo %}Cadastro de Alunos{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/professor/cadastrar/">Cadastrar professor</a>
+        <a href="/professor/listar/"> Listar Professores</a>
+        <a href="/professor/pesquisar/"> Pesquisar Professores</a>
+{% endblock %}
+
 {% block conteudo %}
 <h2>Cadastrar Professores</h2>
     <form method="POST">
         {% csrf_token %}
-        <input type="text" name="nome" placeholder="Nome do professor" required> <br>
-        <input type="email" name="email" placeholder="Email do professor"> <br>
-        <input type="text" name="telefone" placeholder="Telefone do professor"> <br>
-        <input type="text" name="endereco" placeholder="Endereço do professor"> <br>
-        <input type="text" name="matricula" placeholder="Matrícula do professor"> <br>
-        <input type="text" name="cpf" placeholder="CPF do professor"> <br>
+        <label >Nome:</label>
+        <input type="text" name="nome" required> <br></br>
+        <label >Email:</label>
+        <input type="email" name="email"> <br></br>
+        <label >Telefone:</label>
+        <input type="text" name="telefone"> <br></br>
+        <label >Endereço:</label>
+        <input type="text" name="endereco"> <br></br>
+        <label >Matrícula:</label>
+        <input type="text" name="matricula"><br></br>
+        <label >CPF:</label>
+        <input type="text" name="cpf"> <br></br>
         <input type="submit" value="Cadastrar">
     </form>
 {% endblock %}

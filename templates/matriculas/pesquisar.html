@@ -1,5 +1,13 @@
 {% extends 'base.html' %}
 {% block titulo %}Pesquisar matriculas{% endblock %}
+
+{% block menu %}
+        <a href="/">Início</a>
+        <a href="/matriculas/cadastrar/">Cadastrar Matricula</a>
+        <a href="/matriculas/listar/"> Listar Matriculas</a>
+        <a href="/matriculas/pesquisar/"> Pesquisar Matriculas</a>
+{% endblock %}
+
 {% block conteudo %}
 <h2>Pesquisar Matriculas</h2>
 <form method="GET">
@@ -13,6 +21,7 @@
                 <th>numero</th>
                 <th>curso</th>
                 <th>situação</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -20,7 +29,7 @@
                 <tr>
                     <td>{{ matricula.numero}}</td>
                     <td>{{ matricula.curso }}</td>
-                    <td>{{ aluno.situacao }}</td>
+                    <td>{{ matricula.situacao }}</td>
                     <td>
                         <a href="{% url 'atualizar_matricula' matricula.id %}">Editar</a> |
                         <a href="{% url 'deletar_matricula' matricula.id %}">Excluir</a>

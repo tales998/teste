@@ -1,8 +1,16 @@
 {% extends 'base.html' %}
 {% block titulo %}Cadastro de Disciplinas{% endblock %}
+
+ {% block menu %}
+        <a href="/">Início</a>
+        <a href="/disciplinas/cadastrar/">Cadastrar Disciplina</a>
+        <a href="/disciplinas/listar/"> Listar Disciplinas</a>
+        <a href="/disciplinas/pesquisar/"> Pesquisar Disciplinas</a>
+{% endblock %}
+
 {% block conteudo %}
 <h2>Cadastrar Disciplina</h2>
-<form method="POST">
+<form  class = "form" method="POST">
     {% csrf_token %}
     <label>Nome:</label>
     <input type="text" name="nome" required><br><br>
