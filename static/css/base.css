@@ -57,7 +57,25 @@ main ul {
 }
 
 main table {
-    margin: 0 auto;
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 850px;
+}
+
+main th, main td{
+    padding: 10px 14px;
+    border: 1px solid black;
+    text-align: center;
+}
+
+main th{
+    background-color: #4e6889;
+    color: white;
+}
+
+main tr:hover td{
+    background-color: #f1f5f9;
 }
 
 footer {
